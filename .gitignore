@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+backend/.venv/
+.pytest_cache/
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+# Local SQLite & Monarch session data (never commit secrets or portfolio snapshots)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/monarch_session.json
+.DS_Store

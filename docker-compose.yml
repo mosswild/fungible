@@ -1,0 +1,14 @@
+services:
+  substrate-network:
+    build: .
+    image: substrate-network:latest
+    container_name: substrate_network
+    restart: unless-stopped
+    ports:
+      - "8080:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      - DATABASE_URL=sqlite:////data/snapshots.db
+      - MONARCH_SESSION_FILE=/data/monarch_session.json
+      - SYNC_CRON_SCHEDULE=0 2 * * *
