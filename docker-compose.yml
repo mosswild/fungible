@@ -1,8 +1,8 @@
 services:
-  substrate-network:
+  fungible:
     build: .
-    image: substrate-network:latest
-    container_name: substrate_network
+    image: fungible:latest
+    container_name: fungible
     restart: unless-stopped
     ports:
       - "8080:8000"

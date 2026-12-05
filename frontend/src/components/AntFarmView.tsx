@@ -111,7 +111,9 @@ export const AntFarmView: React.FC<AntFarmViewProps> = ({
   const [yearGranularity, setYearGranularity] = useState<YearGranularity>("quarters");
   const [branchingStyle, setBranchingStyle] = useState<BranchingStyle>(() => {
     try {
-      const saved = window.localStorage.getItem("substrate-branching-style");
+      const saved =
+        window.localStorage.getItem("fungible-branching-style") ??
+        window.localStorage.getItem("substrate-branching-style");
       if (saved === "hierarchy" || saved === "organic" || saved === "strata" || saved === "spine") {
         return saved;
       }
@@ -124,7 +126,7 @@ export const AntFarmView: React.FC<AntFarmViewProps> = ({
     setBranchingStyle(next);
     setHoveredNode(null);
     try {
-      window.localStorage.setItem("substrate-branching-style", next);
+      window.localStorage.setItem("fungible-branching-style", next);
     } catch {
       // ignore storage errors
     }

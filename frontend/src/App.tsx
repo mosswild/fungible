@@ -48,7 +48,9 @@ export const App: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
-      const saved = window.localStorage.getItem("substrate-theme");
+      const saved =
+        window.localStorage.getItem("fungible-theme") ??
+        window.localStorage.getItem("substrate-theme");
       return saved === "night" ? "night" : "day";
     } catch {
       return "day";
@@ -57,7 +59,7 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem("substrate-theme", theme);
+      window.localStorage.setItem("fungible-theme", theme);
     } catch {
       // ignore storage errors
     }
@@ -394,7 +396,7 @@ export const App: React.FC = () => {
       <header className="top-nav">
         <div className="brand">
           <Sprout size={18} className="brand-icon" />
-          <span className="brand-title">The Substrate Network</span>
+          <span className="brand-title">Fungible</span>
         </div>
 
         <div className="nav-controls">

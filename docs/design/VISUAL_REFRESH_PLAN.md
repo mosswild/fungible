@@ -1,4 +1,4 @@
-# The Substrate Network — Woodland Visual Refresh Plan & Mockups
+# Fungible — Woodland Visual Refresh Plan & Mockups
 
 > **Status:** **COMPLETE ✅** — All Day & Night Forest Floor tiles (including rare mossy tree stumps), 30 hand-crafted 32-bit mushroom growth variants, 2.5D evergreen backdrops + mossy woodland knoll, dynamic atmospheric lighting/particles, and stepped geological soil strata with 16-bit subterranean inclusions are built and live!
 

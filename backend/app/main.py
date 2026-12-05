@@ -29,7 +29,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="The Substrate Network",
+    title="Fungible",
     version="1.0.0",
     lifespan=lifespan,
 )
