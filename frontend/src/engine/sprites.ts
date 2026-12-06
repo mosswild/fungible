@@ -44,8 +44,9 @@ export function subscribeSpritesLoaded(cb: () => void): () => void {
 }
 
 function spriteUrl(morph: MorphologyId, variant: 0 | 1 | 2): string {
-  if (variant === 0) return `/sprites/${morph}.png`;
-  return `/sprites/${morph}_v${variant}.png`;
+  const base = import.meta.env.BASE_URL;
+  if (variant === 0) return `${base}sprites/${morph}.png`;
+  return `${base}sprites/${morph}_v${variant}.png`;
 }
 
 function ensurePreloaded(): void {

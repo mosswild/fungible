@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Database, FlaskConical, Moon, Settings2, Sprout, Sun } from "lucide-react";
 import {
+  IS_STATIC_DEMO,
   fetchHealth,
   fetchPalettes,
   fetchTimeline,
@@ -442,7 +443,9 @@ export const App: React.FC = () => {
           <button
             type="button"
             className={`mode-pill ${demoMode ? "mode-pill--demo" : "mode-pill--live"}`}
+            disabled={IS_STATIC_DEMO}
             onClick={() => {
+              if (IS_STATIC_DEMO) return;
               setIsPlaying(false);
               setAccountId(null);
               setFocusedTicker(null);
@@ -450,10 +453,14 @@ export const App: React.FC = () => {
               setCurrentIndex(0);
               setDemoMode((d) => !d);
             }}
-            title="Switch between synthetic 3-year Demo portfolio and Live SQLite data"
+            title={
+              IS_STATIC_DEMO
+                ? "Hosted static demo — self-host with Docker for Live Data"
+                : "Switch between synthetic 3-year Demo portfolio and Live SQLite data"
+            }
           >
             {demoMode ? <FlaskConical size={14} /> : <Database size={14} />}
-            <span>{demoMode ? "Demo Mode" : "Live Data"}</span>
+            <span>{IS_STATIC_DEMO ? "Live Demo" : demoMode ? "Demo Mode" : "Live Data"}</span>
           </button>
 
           <button

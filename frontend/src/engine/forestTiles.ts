@@ -69,13 +69,14 @@ function ensurePreloaded(): void {
 
   const modes: ThemeMode[] = ["day", "night"];
   for (const mode of modes) {
+    const base = import.meta.env.BASE_URL;
     const baseImg = new Image();
     baseImg.decoding = "async";
     baseImg.onload = () => {
       tileSets[mode].base = baseImg;
       notifyListeners();
     };
-    baseImg.src = `/tiles/${mode}/base_moss.png`;
+    baseImg.src = `${base}tiles/${mode}/base_moss.png`;
 
     for (let i = 0; i < TILE_COUNT; i++) {
       const img = new Image();
@@ -84,7 +85,7 @@ function ensurePreloaded(): void {
         tileSets[mode].patches[i] = img;
         notifyListeners();
       };
-      img.src = `/tiles/${mode}/tile_${i}.png`;
+      img.src = `${base}tiles/${mode}/tile_${i}.png`;
     }
     for (let i = 0; i < SOIL_PROP_COUNT; i++) {
       const pImg = new Image();
@@ -93,7 +94,7 @@ function ensurePreloaded(): void {
         soilProps[mode][i] = pImg;
         notifyListeners();
       };
-      pImg.src = `/tiles/soil/props_${mode}/prop_${i}.png`;
+      pImg.src = `${base}tiles/soil/props_${mode}/prop_${i}.png`;
     }
   }
 }

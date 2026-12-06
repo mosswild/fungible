@@ -182,10 +182,11 @@ export const AntFarmView: React.FC<AntFarmViewProps> = ({
       };
       img.src = src;
     };
-    loadImg("day", "/backdrops/day.png");
-    loadImg("night", "/backdrops/night.png");
-    loadImg("turfDay", "/backdrops/turf_day.png");
-    loadImg("turfNight", "/backdrops/turf_night.png");
+    const base = import.meta.env.BASE_URL;
+    loadImg("day", `${base}backdrops/day.png`);
+    loadImg("night", `${base}backdrops/night.png`);
+    loadImg("turfDay", `${base}backdrops/turf_day.png`);
+    loadImg("turfNight", `${base}backdrops/turf_night.png`);
   }, []);
 
   const palette = palettesById[species.palette_id] ?? defaultPalette;

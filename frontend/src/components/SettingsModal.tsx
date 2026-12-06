@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import { RefreshCw, Upload, X } from "lucide-react";
 import {
+  IS_STATIC_DEMO,
   fetchMonarchStatus,
   loginMonarch,
   triggerMonarchSync,
@@ -165,6 +166,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       </div>
 
       <div className="dialog-body">
+        {IS_STATIC_DEMO && (
+          <div className="feedback feedback--ok">
+            You&apos;re viewing the hosted static demo on GitHub Pages. To connect Monarch Money or
+            import your own CSV history locally,{" "}
+            <a
+              href="https://github.com/mosswild/fungible#quick-start-docker-compose"
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: "inherit", textDecoration: "underline" }}
+            >
+              self-host Fungible with Docker Compose
+            </a>
+            .
+          </div>
+        )}
+
         <section className="settings-card">
           <div className="settings-card-head">
             <h2>Monarch Money Sync</h2>

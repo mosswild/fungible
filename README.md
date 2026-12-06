@@ -2,6 +2,8 @@
 
 A self-hosted, privacy-first portfolio accumulation visualizer that tracks **share counts only** (zero `$` fiat balances displayed in UI and zero cloud telemetry) and renders your holdings as a living Pacific Northwest forest floor and 2.5D subterranean mycelial network.
 
+**[Explore the Live Interactive Demo →](https://mosswild.github.io/fungible/)**
+
 ![Fungible Top-Down Forest Floor — Day Mode](docs/screenshots/forest-floor-day.png)
 
 ## Screenshots
