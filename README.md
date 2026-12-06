@@ -1,4 +1,4 @@
-# Fungible
+# <img src="docs/logo.png" alt="Fungible" width="42" align="center" /> Fungible
 
 A self-hosted, privacy-first portfolio accumulation visualizer that tracks **share counts only** (zero `$` fiat balances displayed in UI and zero cloud telemetry) and renders your holdings as a living Pacific Northwest forest floor and 2.5D subterranean mycelial network.
 

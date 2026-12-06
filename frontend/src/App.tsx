@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Database, FlaskConical, Moon, Settings2, Sprout, Sun } from "lucide-react";
+import { Database, FlaskConical, Moon, Settings2, Sun } from "lucide-react";
 import {
   IS_STATIC_DEMO,
   fetchHealth,
@@ -396,7 +396,13 @@ export const App: React.FC = () => {
     <div className="app-shell" data-theme={theme}>
       <header className="top-nav">
         <div className="brand">
-          <Sprout size={18} className="brand-icon" />
+          <img
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt="Fungible"
+            className="brand-logo"
+            width={26}
+            height={26}
+          />
           <span className="brand-title">Fungible</span>
         </div>
 
