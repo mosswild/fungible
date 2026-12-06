@@ -105,7 +105,7 @@ body,
 
 /* Top Navigation */
 .top-nav {
-  height: 52px;
+  height: 56px;
   padding: 0 18px;
   display: flex;
   align-items: center;
@@ -119,20 +119,20 @@ body,
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
 }
 
 .brand-logo {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
   display: block;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 .brand-title {
   font-weight: 700;
-  font-size: 15px;
+  font-size: 17px;
   letter-spacing: 0.02em;
 }
 

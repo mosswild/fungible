@@ -400,8 +400,8 @@ export const App: React.FC = () => {
             src={`${import.meta.env.BASE_URL}logo.png`}
             alt="Fungible"
             className="brand-logo"
-            width={26}
-            height={26}
+            width={38}
+            height={38}
           />
           <span className="brand-title">Fungible</span>
         </div>

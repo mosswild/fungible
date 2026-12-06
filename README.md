@@ -1,8 +1,16 @@
-# <img src="docs/logo.png" alt="Fungible" width="42" align="center" /> Fungible
+<p align="center">
+  <img src="docs/logo.png" alt="Fungible Logo" width="140" />
+</p>
 
-A self-hosted, privacy-first portfolio accumulation visualizer that tracks **share counts only** (zero `$` fiat balances displayed in UI and zero cloud telemetry) and renders your holdings as a living Pacific Northwest forest floor and 2.5D subterranean mycelial network.
+<h1 align="center">Fungible</h1>
 
-**[Explore the Live Interactive Demo →](https://mosswild.github.io/fungible/)**
+<p align="center">
+  A self-hosted, privacy-first portfolio accumulation visualizer that tracks <strong>share counts only</strong> (zero <code>$</code> fiat balances displayed in UI and zero cloud telemetry) and renders your holdings as a living Pacific Northwest forest floor and 2.5D subterranean mycelial network.
+</p>
+
+<p align="center">
+  <strong><a href="https://mosswild.github.io/fungible/">Explore the Live Interactive Demo →</a></strong>
+</p>
 
 ![Fungible Top-Down Forest Floor — Day Mode](docs/screenshots/forest-floor-day.png)
 
