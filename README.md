@@ -69,3 +69,7 @@ Open [http://localhost:5173](http://localhost:5173) (Vite proxies `/api/*` to `h
 cd backend
 PYTHONPATH=. .venv/bin/pytest -v
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
