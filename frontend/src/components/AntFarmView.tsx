@@ -668,18 +668,18 @@ export const AntFarmView: React.FC<AntFarmViewProps> = ({
           ctx.restore();
         }
 
-        // Subtle bioluminescent breathing shimmer over active mushroom caps (density-attenuated so dense clusters stay crisp)
-        const glowDensity = Math.min(1, 5 / Math.max(5, emitters.length));
+        // Balanced bioluminescent breathing shimmer over active mushroom caps (screen blend keeps sprites crisp)
+        const glowDensity = Math.max(0.24, Math.min(1, 10 / Math.max(10, emitters.length)));
         ctx.globalCompositeOperation = "screen";
         for (let i = 0; i < emitters.length; i++) {
           const em = emitters[i];
           const pulse = 0.5 + 0.5 * Math.sin(t * (1.45 + (i % 4) * 0.28) + i * 1.4);
-          const r = em.capR * (1.15 + 0.25 * pulse);
+          const r = em.capR * (1.35 + 0.35 * pulse);
           const g = ctx.createRadialGradient(em.x, em.y, 1, em.x, em.y, r);
-          const innerA = Math.round((0.04 + 0.07 * pulse) * glowDensity * 255)
+          const innerA = Math.round((0.08 + 0.11 * pulse) * glowDensity * 255)
             .toString(16)
             .padStart(2, "0");
-          const midA = Math.round((0.02 + 0.03 * pulse) * glowDensity * 255)
+          const midA = Math.round((0.03 + 0.05 * pulse) * glowDensity * 255)
             .toString(16)
             .padStart(2, "0");
           g.addColorStop(0, `${curPal.glow}${innerA}`);
@@ -1255,35 +1255,38 @@ export const AntFarmView: React.FC<AntFarmViewProps> = ({
       const isNight = theme === "night";
 
       // Pass 1 (Night only): Draw all bioluminescent halos & ground pools BEHIND all mushroom sprites
-      // so overlapping mushrooms never have a neighbor's halo painted across their caps.
+      // with screen blending so a rich luminous aura frames the silhouettes without obscuring any cap.
       if (isNight) {
-        const haloDensity = Math.min(1, Math.sqrt(8 / Math.max(8, placements.length)));
-        const haloInnerHex = Math.round(0.28 * haloDensity * 255).toString(16).padStart(2, "0");
-        const haloMidHex = Math.round(0.12 * haloDensity * 255).toString(16).padStart(2, "0");
-        const poolHex = Math.round(0.20 * haloDensity * 255).toString(16).padStart(2, "0");
+        const haloDensity = Math.max(0.45, Math.min(1, Math.sqrt(12 / Math.max(12, placements.length))));
+        const haloInnerHex = Math.round(0.48 * haloDensity * 255).toString(16).padStart(2, "0");
+        const haloMidHex = Math.round(0.22 * haloDensity * 255).toString(16).padStart(2, "0");
+        const poolHex = Math.round(0.36 * haloDensity * 255).toString(16).padStart(2, "0");
 
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
         for (const p of placements) {
           const s = Math.max(5, Math.round(66 * p.scale));
-          const capY = p.y - s * 0.48;
-          const haloR = Math.max(10, s * 0.68);
+          const capY = p.y - s * 0.50;
+          const haloR = Math.max(18, s * 1.18);
           const halo = ctx.createRadialGradient(p.x, capY, 2, p.x, capY, haloR);
           halo.addColorStop(0, `${palette.glow}${haloInnerHex}`);
-          halo.addColorStop(0.5, `${palette.primary}${haloMidHex}`);
+          halo.addColorStop(0.45, `${palette.primary}${haloMidHex}`);
           halo.addColorStop(1, `${palette.glow}00`);
           ctx.fillStyle = halo;
           ctx.beginPath();
           ctx.arc(p.x, capY, haloR, 0, Math.PI * 2);
           ctx.fill();
 
-          const poolR = Math.max(8, s * 0.44);
+          const poolR = Math.max(10, s * 0.58);
           const pool = ctx.createRadialGradient(p.x, p.y - 2, 1, p.x, p.y - 2, poolR);
           pool.addColorStop(0, `${palette.glow}${poolHex}`);
           pool.addColorStop(1, `${palette.glow}00`);
           ctx.fillStyle = pool;
           ctx.beginPath();
-          ctx.ellipse(p.x, p.y - 2, poolR, poolR * 0.34, 0, 0, Math.PI * 2);
+          ctx.ellipse(p.x, p.y - 2, poolR, poolR * 0.36, 0, 0, Math.PI * 2);
           ctx.fill();
         }
+        ctx.restore();
       }
 
       // Pass 2: Draw contact shadows and crisp mushroom sprites on top of all ambient halos
