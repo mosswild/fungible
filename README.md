@@ -2,6 +2,28 @@
 
 A self-hosted, privacy-first portfolio accumulation visualizer that tracks **share counts only** (zero `$` fiat balances displayed in UI and zero cloud telemetry) and renders your holdings as a living Pacific Northwest forest floor and 2.5D subterranean mycelial network.
 
+![Fungible Top-Down Forest Floor — Day Mode](docs/screenshots/forest-floor-day.png)
+
+## Screenshots
+
+### Top-Down Forest Floor (Day & Night Modes)
+
+| Day Mode (Warm Twilight PNW) | Night Mode (Bioluminescent Deep-Forest) |
+| --- | --- |
+| ![Forest Floor Day Mode](docs/screenshots/forest-floor-day.png) | ![Forest Floor Night Mode](docs/screenshots/forest-floor-night.png) |
+
+### 2.5D Ant-Farm Mycelial View
+
+| Day Mode (`Hierarchy` Branching) | Night Mode (`Organic` Branching) |
+| --- | --- |
+| ![2.5D Ant-Farm Day Mode](docs/screenshots/ant-farm-day.png) | ![2.5D Ant-Farm Night Mode](docs/screenshots/ant-farm-night.png) |
+
+### Species Customizer & Data Sources
+
+| Species Customizer (10 Morphologies × 12 Palettes) | Monarch Money Sync & CSV Import |
+| --- | --- |
+| ![Species Customizer](docs/screenshots/species-customizer.png) | ![Sync and CSV Modal](docs/screenshots/sync-csv-modal.png) |
+
 ## Highlights
 
 - **Day & Night Woodland Modes:** Toggle between warm twilight Pacific Northwest daylight (sunlit clearing, streaming sunbeams, drifting dust motes) and bioluminescent deep-forest night (glowing caps, fireflies, valley mist).
